@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest>
+  <control namespace="PowerDev" constructor="CustomButton" version="1.0.10" display-name-key="Custom Button" description-key="A customizable button control for model-driven apps that can trigger JavaScript functions and custom actions." control-type="standard">
+    <!-- Dummy property to make the control work without binding -->
+    <property name="DummyProperty" display-name-key="Dummy Property" description-key="Internal property - not used for configuration." of-type="SingleLine.Text" usage="bound" required="false" />
+    <!-- Button Text Property -->
+    <property name="ButtonText" display-name-key="Button Text" description-key="The text to display on the button." of-type="SingleLine.Text" usage="input" required="false" default-value="Custom Button" />
+    <property name="SecondaryText" display-name-key="Secondary Text" description-key="Secondary text to display on the button" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="UseSecondaryText" display-name-key="Use Secondary Text" description-key="Whether to show secondary text instead of primary" of-type="TwoOptions" usage="input" required="false" />
+    <!-- Button Type Property -->
+    <property name="ButtonType" display-name-key="Button Type" description-key="The visual style/type of the button." of-type="Enum" usage="input" required="false" default-value="primary">
+      <value name="primary" display-name-key="Primary">primary</value>
+      <value name="secondary" display-name-key="Secondary">secondary</value>
+      <value name="success" display-name-key="Success">success</value>
+      <value name="warning" display-name-key="Warning">warning</value>
+      <value name="danger" display-name-key="Danger">danger</value>
+      <value name="info" display-name-key="Info">info</value>
+    </property>
+    <!-- Button Size Property -->
+    <property name="ButtonSize" display-name-key="Button Size" description-key="The size of the button." of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Small">small</value>
+      <value name="medium" display-name-key="Medium">medium</value>
+      <value name="large" display-name-key="Large">large</value>
+    </property>
+    <!-- Button Icon Property -->
+    <property name="ButtonIcon" display-name-key="Button Icon" description-key="Icon to display on the button (emoji or HTML symbol)." of-type="SingleLine.Text" usage="input" required="false" />
+    <!-- Is Disabled Property -->
+    <property name="IsDisabled" display-name-key="Is Disabled" description-key="Whether the button should be disabled." of-type="TwoOptions" usage="input" required="false" default-value="false">
+      <value name="true" display-name-key="Yes">1</value>
+      <value name="false" display-name-key="No">0</value>
+    </property>
+    <property name="CurrentDisplayText" display-name-key="Current Display Text" description-key="Currently displayed text" of-type="SingleLine.Text" usage="output" />
+    <property name="IsShowingSecondary" display-name-key="Is Showing Secondary" description-key="Whether secondary text is currently shown" of-type="TwoOptions" usage="output" />
+    <event name="OnClickEvent" display-name-key="OnClickEvent" description-key="OnClickEvent" />
+    <!-- Resources -->
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/main.css" order="1" />
+    </resources>
+    <!-- Feature usage for model-driven apps -->
+    <feature-usage>
+      <uses-feature name="WebAPI" required="false" />
+      <uses-feature name="Utility" required="true" />
+    </feature-usage>
+  </control>
+</manifest>
